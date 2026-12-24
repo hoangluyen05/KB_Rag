@@ -1,0 +1,77 @@
+{
+  "model": "LogisticRegression",
+  "features": [
+    "Age",
+    "Sex",
+    "ChestPainType",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "RestingECG",
+    "MaxHR",
+    "ExerciseAngina",
+    "Oldpeak",
+    "ST_Slope"
+  ],
+  "positive_class": 1,
+  "threshold": 0.5,
+  "dataset": {
+    "row_count": 918,
+    "columns": [
+      "Age",
+      "Sex",
+      "ChestPainType",
+      "RestingBP",
+      "Cholesterol",
+      "FastingBS",
+      "RestingECG",
+      "MaxHR",
+      "ExerciseAngina",
+      "Oldpeak",
+      "ST_Slope",
+      "HeartDisease"
+    ],
+    "outcome_counts": {
+      "0": 410,
+      "1": 508
+    },
+    "zero_counts": {
+      "RestingBP": 1,
+      "Cholesterol": 172
+    },
+    "sha256": "948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b",
+    "message": "Điểm phân loại nhãn HeartDisease trong bộ dữ liệu thực hành. Không dùng để chẩn đoán, dự báo biến cố hoặc quyết định điều trị. Điểm thấp không loại trừ bệnh tim.",
+    "origin": "https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction"
+  },
+  "train_rows": 734,
+  "holdout_rows": 184,
+  "seed": 42,
+  "metrics": {
+    "roc_auc": 0.9329268292682926,
+    "balanced_accuracy": 0.8827116212338594,
+    "precision": 0.8857142857142857,
+    "recall": 0.9117647058823529,
+    "specificity": 0.8536585365853658,
+    "f1": 0.8985507246376812,
+    "confusion_matrix": [
+      [
+        70,
+        12
+      ],
+      [
+        9,
+        93
+      ]
+    ]
+  },
+  "cv_auc": {
+    "LogisticRegression": 0.9219880410666319,
+    "MLPClassifier": 0.8366976414130886
+  },
+  "selected_cv_auc_keep_zeros": 0.9247519879498199,
+  "versions": {
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}

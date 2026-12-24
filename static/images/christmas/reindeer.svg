@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116">
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .leg {animation:stride .52s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+ .back {animation-delay:-.52s}
+ @keyframes stride {from{transform:rotate(-53deg)}to{transform:rotate(48deg)}}
+}
+</style>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#744327" stroke-width="5">
+ <path d="M105 37Q86 29 85 8M89 23L74 13M98 31L99 14M118 34Q135 23 131 5M131 18L143 10M122 28L118 12"/>
+</g>
+<g fill="none" stroke-width="8">
+ <g stroke="#8c482c"><path class="leg back" d="M48 72L44 87L50 103" /><path class="leg" d="M89 72L95 88L94 104"/></g>
+ <g stroke="#b66232"><path class="leg" d="M39 72L36 88L42 105"/><path class="leg back" d="M82 72L85 90L89 105"/></g>
+</g>
+<path d="M38 64Q16 67 15 46Q34 45 38 64" fill="#ffdfb6" stroke="#b66232" stroke-width="4"/>
+<path fill="#c87540" d="M26 70Q25 48 55 50Q87 56 98 37L119 52Q102 88 78 87H51Q26 85 26 70"/>
+<path fill="#ffe3b6" d="M45 80Q88 87 99 48L114 55Q99 99 45 80"/>
+<path d="M104 46Q85 45 80 30Q96 26 104 39" fill="#ad552e"/>
+<path fill="#d88748" d="M97 37Q110 17 130 37L144 45Q151 60 128 63Q93 62 97 37"/>
+<ellipse cx="133" cy="52" rx="16" ry="10" fill="#ffe4c0"/>
+<circle cx="120" cy="40" r="4.5" fill="#322735"/><circle cx="121" cy="39" r="1.6" fill="white"/>
+<path d="M128 54q5 6 10 1" stroke="#80372b" fill="none" stroke-width="2"/>
+<circle cx="146" cy="45" r="8" fill="#e62941"/><circle cx="148" cy="42" r="2.5" fill="#fff"/>
+<path d="M93 51Q71 39 49 40L54 30Q82 31 93 51" fill="#dc2545"/>
+<path d="M93 47L111 62" stroke="#bd153a" stroke-width="10"/>
+<circle cx="105" cy="66" r="6" fill="#ffd25a"/>
+<path d="M42 48L72 48L70 67Q55 76 42 66Z" fill="#087d6d" stroke="#ffdb83" stroke-width="3"/>
+<path d="M53 54h6v10h-6zM51 56h10v6H51z" fill="white"/>
+<rect x="32" y="31" width="26" height="20" rx="3" fill="#e4334a"/>
+<path d="M45 32C25 27 40 14 45 32C53 14 64 29 45 32V50M32 38H58" stroke="#ffdb65" stroke-width="4" fill="none"/>
+</g></svg>

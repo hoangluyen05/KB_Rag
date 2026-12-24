@@ -1,0 +1,79 @@
+{% macro logo() %}
+<a class="home-logo" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1d4ed8" stroke="none"/><path d="M5 19h7l4-10 5 18 4-8h6" stroke="white" stroke-width="2.5"/></svg>Đường Sáng</a>
+{% endmacro %}
+{% set tools = [
+('screening','Sàng lọc tiểu đường','Ước tính nguy cơ mắc tiểu đường type 2 trong 10 năm từ thông tin cá nhân, thói quen và tiền sử gia đình.','Bắt đầu sàng lọc','M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6'),
+('dl-prediction','Dự đoán tiểu đường','Thực hành phân loại từ 8 chỉ số trong bộ dữ liệu Pima, gồm đường huyết, huyết áp và BMI.','Xem công cụ','M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z M9 14q0 3 3 3'),
+('heart-prediction','Dự đoán bệnh tim','Thực hành phân loại từ 11 chỉ số, gồm huyết áp, điện tâm đồ và kết quả nghiệm pháp gắng sức.','Xem công cụ','M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z M5 12h4l2-4 2 8 2-4h4')] %}
+<div id="home">
+  <div class="home-top" role="banner">
+    <div class="wrap home-bar">
+      {{ logo() }}
+      <button id="menu-toggle" aria-expanded="false" aria-controls="home-nav" aria-label="Menu chính"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div role="navigation" id="home-nav" aria-label="Điều hướng chính">
+        <a href="#home">Trang chủ</a>
+        <div class="tool-menu">
+          <button id="tools-toggle" aria-expanded="false" aria-controls="tool-links">Đánh giá sức khỏe <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="tool-links" hidden>{% for id,title,desc,cta,path in tools %}<a href="#{{id}}">{{title}}</a>{% endfor %}</div>
+        </div>
+        <a href="#chat">Hỏi đáp</a><a href="#library">Thư viện kiến thức</a><a href="#about">Giới thiệu</a>
+      </div>
+      <a class="home-action" href="#tools">Bắt đầu đánh giá</a>
+    </div>
+  </div>
+  <div role="main">
+    <div class="wrap home-hero">
+      <div>
+        <h1>Hiểu rõ hơn về<br>sức khỏe của bạn.</h1>
+        <p>Sàng lọc nguy cơ tiểu đường, tìm hiểu về sức khỏe tim mạch và tra cứu kiến thức từ các nguồn y tế đáng tin cậy.</p>
+        <div class="hero-links"><a class="home-action" href="#tools">Bắt đầu đánh giá <span aria-hidden="true">→</span></a><a href="#lookup">Tra cứu kiến thức →</a></div>
+      </div>
+      <img src="/static/images/healthcare-hero.webp" width="1280" height="820" fetchpriority="high" alt="Bác sĩ trò chuyện với người bệnh tại phòng khám">
+    </div>
+    <section id="tools" class="wrap home-section" tabindex="-1">
+      <h2>Công cụ đánh giá sức khỏe</h2>
+      <p>Chọn công cụ phù hợp với nhu cầu của bạn.</p>
+      <div class="home-cards">
+        {% for id,title,desc,cta,path in tools %}
+        <a href="#{{id}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{path}}"/></svg>
+          <h3>{{title}}</h3><p>{{desc}}</p><span>{{cta}} →</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="lookup" class="home-section">
+      <div class="wrap">
+        <h2>Bạn muốn tìm hiểu điều gì?</h2>
+        <p>Tra cứu thông tin về tiểu đường và bệnh tim mạch.</p>
+        <form id="home-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Câu hỏi về sức khỏe" required autocomplete="off" placeholder="Nhập câu hỏi về sức khỏe…">
+          <button>Tìm kiếm</button>
+        </form>
+        <div id="suggestions">
+          {% for q in ['Dấu hiệu thường gặp của bệnh tiểu đường là gì?', 'Làm thế nào để phòng ngừa bệnh tim mạch?', 'Điện tâm đồ ECG là gì?', 'Tiểu đường ảnh hưởng đến tim mạch như thế nào?'] %}
+          <button>{{q}}</button>{% endfor %}
+        </div>
+      </div>
+    </section>
+    <section class="wrap home-section" id="references" tabindex="-1">
+      <h2>Nguồn thông tin tham khảo</h2>
+      <div id="home-sources" aria-live="polite">Đang tải nguồn…</div>
+      <a href="#library">Xem tất cả tài liệu →</a>
+    </section>
+    <section id="about" class="wrap home-section" tabindex="-1">
+      <div><h2>Về Đường Sáng</h2>
+      <p>Đường Sáng hỗ trợ bạn tìm hiểu kiến thức sức khỏe, sàng lọc nguy cơ tiểu đường và thực hành phân tích dữ liệu tim mạch.</p></div>
+      <ul><li>Thông tin y khoa có đường dẫn đến tài liệu gốc.</li><li>Mỗi công cụ nêu rõ phạm vi và giới hạn sử dụng.</li><li>Chỉ số trong biểu mẫu không tự chuyển sang hội thoại.</li></ul>
+    </section>
+  </div>
+  <div role="contentinfo" class="home-foot"><div class="wrap">
+    <div class="foot-links">
+      <div>{{logo()}}<p>Tra cứu và tìm hiểu sức khỏe tim mạch, tiểu đường.</p></div>
+      <div><h3>Chức năng</h3>{% for id,title,desc,cta,path in tools %}<a href="#{{id}}">{{title}}</a>{% endfor %}<a href="#chat">Hỏi đáp sức khỏe</a></div>
+      <div><h3>Thông tin</h3><a href="#about">Giới thiệu</a><a href="#library">Thư viện kiến thức</a><a href="#knowledge-graph">Đồ thị tri thức</a><a href="#references">Nguồn dữ liệu</a></div>
+    </div>
+    <div class="foot-note">Thông tin chỉ phục vụ tham khảo và học tập, không thay thế chẩn đoán hoặc tư vấn của nhân viên y tế.
+      <a href="https://unsplash.com/photos/doctor-talking-to-patient-in-clinic-tl447mekwuQ" target="_blank" rel="noopener">Ảnh © National Cancer Institute / Unsplash</a>
+    </div>
+  </div></div>
+</div>

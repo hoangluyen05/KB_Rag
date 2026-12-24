@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đường Sáng · Tiểu đường và tim mạch</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/home.css" />
+    <link rel="stylesheet" href="/static/christmas.css" />
+    <script defer src="/static/christmas.js"></script>
+    <script defer src="/static/home.js"></script>
+    <script defer src="/static/vendor/marked.js"></script>
+    <script defer src="/static/vendor/purify.js"></script>
+    <script defer src="/static/app.js"></script>
+    <script defer src="/static/heart.js"></script>
+  </head>
+  <body>
+    {% include "home.html" %}
+    {% set pages = [
+('screening','Sàng lọc tiểu đường','M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6'),
+('dl-prediction','Dự đoán tiểu đường','M3 3v18h18 M7 15l4-5 4 3 6-8'),
+('heart-prediction','Dự đoán bệnh tim','M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z M5 12h4l2-4 2 8 2-4h4'),
+('chat','Hỏi đáp','M3 4h18v13H9l-6 4z M8 9h8 M8 13h4'),
+('library','Nguồn kiến thức','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'),
+('knowledge-graph','Đồ thị tri thức','M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4H5v4 M12 12h7v4')] %}
+<aside hidden><a class="brand" href="#home" aria-label="Đường Sáng"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb" stroke="none"/><path d="M5 19h7l4-10 5 18 4-8h6" stroke="white" stroke-width="2.5"/></svg><span>Đường Sáng</span></a>
+<nav aria-label="Chức năng" id="workspace-tabs">
+<a href="#home" aria-label="Trang chủ" title="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3Z"/></svg><span>Trang chủ</span></a>
+{% for key,label,path in pages %}
+{% if loop.index in [1,4] %}<small>{{ 'Đánh giá' if loop.first else 'Tra cứu' }}</small>{% endif %}
+<a href="#{{key}}" aria-label="{{label}}" title="{{label}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{path}}"/></svg><span>{{label}}</span></a>
+{% endfor %}</nav>
+<button id="collapse" aria-expanded="true" aria-controls="workspace-tabs" aria-label="Thu gọn menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M9 4v16 M16 9l-3 3 3 3"/></svg><span>Thu gọn</span></button></aside>
+
+    <main id="overview" hidden>
+      <header>
+        Sức khỏe
+        <span>/</span>
+        <strong id="current"></strong>
+        <a href="#chat">Đặt câu hỏi ↗</a>
+      </header>
+      <div class="content">
+        <section id="screening">
+          <div class="intro">
+            <small>ModAsian FINDRISC</small>
+            <h1>Sàng lọc nguy cơ tiểu đường type 2</h1>
+            <p>
+              Ước tính nguy cơ trong 10 năm. Kết quả chỉ để tham khảo, không
+              dùng để chẩn đoán.
+            </p>
+          </div>
+          <div class="layout">
+            <div class="screening-panel">
+              <h2>Thông tin cá nhân</h2>
+              <form id="screening-form">
+                <div class="screening-grid">
+                  <label>
+                    Tuổi (năm)
+                    <input
+                      type="number"
+                      name="age"
+                      min="25"
+                      max="110"
+                      required
+                      placeholder="Ví dụ: 45"
+                    />
+                  </label>
+                  <label>
+                    Giới tính (ngưỡng vòng eo)
+                    <select name="sex" required>
+                      <option value="">Chọn</option>
+                      <option value="male">Nam</option>
+                      <option value="female">Nữ</option>
+                    </select>
+                  </label>
+                  <label>
+                    Cân nặng (kg)
+                    <input
+                      type="number"
+                      name="weight_kg"
+                      min="20"
+                      max="300"
+                      step="0.1"
+                      required
+                      placeholder="Ví dụ: 60"
+                    />
+                  </label>
+                  <label>
+                    Chiều cao (cm)
+                    <input
+                      type="number"
+                      name="height_cm"
+                      min="100"
+                      max="230"
+                      step="0.1"
+                      required
+                      placeholder="Ví dụ: 160"
+                    />
+                  </label>
+                  <label>
+                    Vòng eo (cm)
+                    <input
+                      type="number"
+                      name="waist_cm"
+                      min="40"
+                      max="200"
+                      step="0.1"
+                      required
+                      placeholder="Đo ngang rốn"
+                    />
+                  </label>
+                  <label>
+                    Đã được chẩn đoán tiểu đường?
+                    <select name="diagnosed" required>
+                      <option value="">Chọn</option>
+                      <option value="no">Chưa</option>
+                      <option value="yes">Đã rồi</option>
+                    </select>
+                  </label>
+                </div>
+                <fieldset>
+                  <legend>Thói quen và tiền sử</legend>
+                  <label class="check-option">
+                    <input type="checkbox" name="activity" />
+                    Hoạt động thể lực ít nhất 30 phút mỗi ngày
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="vegetables" />
+                    Ăn rau, trái cây hoặc quả mọng mỗi ngày
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="bp_meds" />
+                    Thường xuyên dùng thuốc điều trị huyết áp
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="high_glucose" />
+                    Từng được nhân viên y tế báo đường huyết cao
+                  </label>
+                  <label class="field-label">
+                    Người thân mắc tiểu đường
+                    <select name="family_history" required>
+                      <option value="none">Không có</option>
+                      <option value="second">
+                        Ông bà, cô chú, dì cậu hoặc anh chị em họ
+                      </option>
+                      <option value="first">
+                        Cha mẹ, anh chị em ruột hoặc con
+                      </option>
+                    </select>
+                  </label>
+                </fieldset>
+                <p class="bmi-preview" id="bmi-preview">
+                  BMI sẽ được tính tự động từ chiều cao và cân nặng.
+                </p>
+                <button type="submit">
+                  Tính mức nguy cơ
+                  <span>→</span>
+                </button>
+                <p class="privacy-note">
+                  Thông tin được gửi tới máy chủ ứng dụng để tính điểm. Ứng dụng
+                  hiện không lưu câu trả lời.
+                </p>
+              </form>
+              <div
+                id="screening-result"
+                class="screening-result"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+              <div class="screening-footnote">
+                <b>Lưu ý</b>
+                <span>
+                  Ước tính 10 năm mang tính tham khảo từ thang điểm sàng lọc,
+                  không xác định bạn đang mắc bệnh. Nếu có triệu chứng hoặc lo
+                  lắng, hãy trao đổi với nhân viên y tế và xét nghiệm máu.
+                </span>
+              </div>
+            </div>
+            <div class="guide">
+              <svg viewBox="0 0 280 95" aria-hidden="true">
+                <path
+                  d="M0 72H65L82 50 98 74 120 17 144 86 161 50 174 72H280"
+                  stroke="#2563eb"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="120"
+                  cy="17"
+                  r="6"
+                  fill="#fff"
+                  stroke="#2563eb"
+                  stroke-width="3"
+                />
+              </svg>
+              <h2>Trước khi bắt đầu</h2>
+              <p>Chuẩn bị cân nặng, chiều cao và số đo vòng eo ngang rốn.</p>
+              <p>Chọn những mục phù hợp với thói quen và tiền sử của bạn.</p>
+              <a
+                href="https://www.dovepress.com/modasian-findrisc-as-a-screening-tool-for-people-with-undiagnosed-type-peer-reviewed-fulltext-article-JMDH"
+                target="_blank"
+                rel="noopener"
+              >
+                Nguồn nghiên cứu trên người Việt Nam ↗
+              </a>
+            </div>
+          </div>
+        </section>
+        <section id="dl-prediction" hidden>
+          <div class="intro">
+            <small>PredictionAgent · Deep Learning</small>
+            <h1>Dự đoán tiểu đường từ chỉ số sức khỏe</h1>
+            <p>
+              Thực hành với mô hình MLPClassifier được huấn luyện trên
+              diabetes_practice.csv.
+            </p>
+          </div>
+          <div class="layout">
+            <div class="screening-panel">
+              <h2>Chỉ số đầu vào</h2>
+              <form id="dl-prediction-form">
+                <div class="screening-grid">
+                  <label>
+                    Số lần mang thai
+                    <input
+                      type="number"
+                      name="Pregnancies"
+                      min="0"
+                      max="30"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Glucose 2 giờ (mg/dL)
+                    <input
+                      type="number"
+                      name="Glucose"
+                      min="0"
+                      max="400"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Huyết áp tâm trương (mmHg)
+                    <input
+                      type="number"
+                      name="BloodPressure"
+                      min="0"
+                      max="200"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Độ dày nếp gấp da (mm)
+                    <input
+                      type="number"
+                      name="SkinThickness"
+                      min="0"
+                      max="120"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Insulin 2 giờ (µU/mL)
+                    <input
+                      type="number"
+                      name="Insulin"
+                      min="0"
+                      max="1000"
+                      required
+                    />
+                  </label>
+                  <label>
+                    BMI (kg/m²)
+                    <input
+                      type="number"
+                      name="BMI"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Diabetes Pedigree Function
+                    <input
+                      type="number"
+                      name="DiabetesPedigreeFunction"
+                      min="0"
+                      max="5"
+                      step="0.001"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Tuổi
+                    <input
+                      type="number"
+                      name="Age"
+                      min="21"
+                      max="120"
+                      required
+                    />
+                  </label>
+                </div>
+                <p class="privacy-note">
+                  Trong dataset, giá trị 0 ở glucose, huyết áp, nếp gấp da,
+                  insulin hoặc BMI được xem là thiếu và mô hình thay bằng trung
+                  vị học từ tập huấn luyện.
+                </p>
+                <button type="submit">
+                  Chạy dự đoán
+                  <span>→</span>
+                </button>
+              </form>
+              <div
+                id="dl-prediction-result"
+                class="screening-result"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+              <div class="screening-footnote">
+                <b>Giới hạn</b>
+                <span>
+                  Phần trăm là đầu ra mô hình cho nhãn Outcome của dataset, chưa
+                  hiệu chỉnh thành xác suất nguy cơ cá nhân. Không dùng để tự
+                  chẩn đoán hoặc quyết định điều trị.
+                </span>
+              </div>
+            </div>
+            <div class="guide">
+              <h2>Phạm vi mô hình</h2>
+              <p>
+                Dữ liệu gồm phụ nữ Pima từ 21 tuổi trở lên. Mô hình chưa được
+                xác nhận cho dân số Việt Nam và không dùng để chẩn đoán.
+              </p>
+            </div>
+          </div>
+        </section>
+        {% include "heart.html" %}
+        <section id="chat" hidden>
+          <small>Trợ lý kiến thức</small>
+          <h1>Hỏi đáp về tiểu đường và tim mạch</h1>
+          <label>Chủ đề
+            <select id="chat-domain"><option value="">Tự nhận diện</option><option value="heart">Tim mạch</option><option value="diabetes">Tiểu đường</option><option value="both">Liên hệ hai bệnh</option></select>
+          </label>
+          <div class="chatbox">
+            <div id="messages" role="log" aria-label="Hội thoại">
+              <div class="message bot">
+                Bạn có thể hỏi về tim mạch, tiểu đường, triệu chứng, yếu tố nguy cơ, xét nghiệm hoặc
+                phòng ngừa. Tôi không thể chẩn đoán bệnh.
+              </div>
+            </div>
+            <form id="chat-form">
+              <textarea
+                rows="2"
+                id="question"
+                aria-label="Câu hỏi"
+                placeholder="Nhập câu hỏi của bạn…"
+                required
+              ></textarea>
+              <button>Gửi ↑</button>
+            </form>
+          </div>
+          <p>Enter để gửi · Shift + Enter để xuống dòng</p>
+        </section>
+        <section id="library" hidden>
+          <small>Thư viện</small>
+          <h1>Nguồn kiến thức</h1>
+          <select id="filter-domain" aria-label="Lọc theo bệnh"><option value="">Tất cả chủ đề</option><option value="heart">Tim mạch</option><option value="diabetes">Tiểu đường</option></select>
+          <input
+            id="search"
+            type="search"
+            aria-label="Tìm tài liệu"
+            placeholder="Tìm theo tên, tổ chức hoặc chủ đề…"
+          />
+          <p id="count" role="status"></p>
+          <div id="sources" aria-live="polite"></div>
+        </section>
+        <section id="knowledge-graph" hidden>
+          <small>Knowledge Graph</small>
+          <h1>Đồ thị tri thức</h1>
+          <p>
+            Neo4j liên kết tài liệu, đoạn trích, chủ đề và quan hệ y khoa với
+            nguồn gốc tương ứng.
+          </p>
+          <a href="/api/graph" target="_blank" rel="noopener">
+            Xem dữ liệu đồ thị ↗
+          </a>
+          <div id="stats" role="status"></div>
+          <h2>Các tác tử trong hệ thống</h2>
+          <div id="agent-list"></div>
+          <details id="relations">
+            <summary>Xem các quan hệ trong đồ thị</summary>
+            <div id="edges" role="status"></div>
+          </details>
+        </section>
+        <footer>
+          Thông tin giáo dục sức khỏe, không thay thế tư vấn y tế.
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

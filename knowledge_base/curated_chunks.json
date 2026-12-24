@@ -1,0 +1,180 @@
+[
+  {
+    "id": "WHO_OVERVIEW",
+    "source_id": "WHO_DIABETES",
+    "category": "overview",
+    "title": "Tổng quan về bệnh tiểu đường",
+    "content": "Tiểu đường là bệnh mạn tính xảy ra khi tuyến tụy không tạo đủ insulin hoặc cơ thể không sử dụng insulin hiệu quả. Tăng glucose máu kéo dài có thể gây tổn thương nhiều cơ quan, đặc biệt là thần kinh và mạch máu.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "WHO_TYPES_PREVENT",
+    "source_id": "WHO_DIABETES",
+    "category": "types_prevention",
+    "title": "Các dạng bệnh và phòng ngừa type 2",
+    "content": "Type 1 liên quan đến thiếu insulin và cần insulin hằng ngày; hiện chưa biết cách phòng ngừa. Type 2 liên quan đến sử dụng insulin không hiệu quả và thường có thể trì hoãn nguy cơ bằng cân nặng phù hợp, vận động thường xuyên, chế độ ăn lành mạnh và không hút thuốc.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "WHO_SYMPTOMS",
+    "source_id": "WHO_DIABETES",
+    "category": "symptoms",
+    "title": "Triệu chứng thường gặp",
+    "content": "Triệu chứng có thể gồm khát nhiều, tiểu thường xuyên, nhìn mờ, mệt mỏi và sụt cân không chủ ý. Với type 2, triệu chứng có thể nhẹ và kéo dài nhiều năm trước khi được nhận ra.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_RISK",
+    "source_id": "NIDDK_SYMPTOMS",
+    "category": "risk_factors",
+    "title": "Yếu tố liên quan nguy cơ type 2",
+    "content": "Các yếu tố liên quan nguy cơ type 2 gồm thừa cân hoặc béo phì, tuổi lớn hơn, tiền sử gia đình, ít hoạt động thể chất, tiền tiểu đường và tiền sử tiểu đường thai kỳ. Đây là yếu tố nguy cơ, không phải bằng chứng một cá nhân đã mắc bệnh.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_SYMPTOMS_DETAIL",
+    "source_id": "NIDDK_SYMPTOMS",
+    "category": "symptoms",
+    "title": "Biểu hiện và triệu chứng",
+    "content": "Biểu hiện có thể gồm tiểu nhiều, khát hoặc đói nhiều, mệt mỏi, nhìn mờ, vết thương lâu lành và nhiễm trùng tái diễn. Một số người mắc type 2 không có triệu chứng rõ. Cần hỏi nhân viên y tế về xét nghiệm khi có triệu chứng hoặc quan ngại.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_DKA_URGENT",
+    "source_id": "NIDDK_SYMPTOMS",
+    "category": "urgent_signs",
+    "title": "Dấu hiệu cần trợ giúp y tế khẩn cấp",
+    "content": "NIDDK mô tả nhiễm toan ceton do đái tháo đường có thể có khó thở, hơi thở mùi trái cây, ngất do mất nước, đau bụng, buồn nôn hoặc nôn. Đây là tình trạng cấp cứu cần được điều trị ngay.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_TESTS",
+    "source_id": "NIDDK_TESTS",
+    "category": "tests_diagnosis",
+    "title": "Xét nghiệm và chẩn đoán",
+    "content": "Nhân viên y tế sử dụng xét nghiệm máu như glucose huyết tương lúc đói, HbA1c, glucose bất kỳ hoặc nghiệm pháp dung nạp glucose tùy trường hợp. Máy đo đường huyết bán lẻ không dùng để tự chẩn đoán. Kết quả thường cần xét nghiệm xác nhận; ngưỡng có thể khác trong thai kỳ.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "CDC_RISKS",
+    "source_id": "CDC_RISK",
+    "category": "risk_factors",
+    "title": "Nguy cơ tiền tiểu đường và type 2",
+    "content": "CDC liệt kê thừa cân/béo phì, tuổi từ 45, cha mẹ hoặc anh chị em mắc type 2, hoạt động thể lực ít, gan nhiễm mỡ và tiền sử tiểu đường thai kỳ trong số các yếu tố nguy cơ. Danh sách và khuyến nghị có bối cảnh Hoa Kỳ, không phải công cụ chẩn đoán cá nhân.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "CDC_PREVENTION",
+    "source_id": "CDC_RISK",
+    "category": "prevention",
+    "title": "Giảm nguy cơ",
+    "content": "Một số thay đổi hành vi có thể giúp giảm nguy cơ tiền tiểu đường và type 2: tăng hoạt động thể lực, ăn uống lành mạnh và giảm cân nếu đang thừa cân hoặc béo phì. Thay đổi từ từ có thể hỗ trợ sức khỏe; trao đổi với nhân viên y tế để chọn hướng phù hợp.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NHS_COMPLICATIONS",
+    "source_id": "NHS_DIABETES",
+    "category": "complications",
+    "title": "Biến chứng và quản lý",
+    "content": "Đường huyết cao kéo dài có liên quan đến tăng nguy cơ bệnh tim mạch, đột quỵ, vấn đề thận, tổn thương thần kinh, bàn chân, thị lực và bệnh nướu. Theo dõi và quản lý bệnh cùng đội ngũ y tế giúp giảm nguy cơ biến chứng.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "NHS_TYPES",
+    "source_id": "NHS_DIABETES",
+    "category": "types",
+    "title": "Các dạng bệnh tiểu đường",
+    "content": "Các dạng phổ biến gồm type 1, type 2 và tiểu đường thai kỳ. Việc điều trị tùy loại bệnh và có thể gồm thay đổi lối sống, theo dõi glucose và thuốc do nhân viên y tế chỉ định.",
+    "disease": "diabetes"
+  },
+  {
+    "id": "HEART_WHO_0",
+    "source_id": "HEART_WHO",
+    "category": "prevention",
+    "section": "What are the risk factors for cardiovascular disease?",
+    "title": "Phòng ngừa bệnh tim mạch",
+    "content": "Để giảm nguy cơ tim mạch, WHO khuyến khích bỏ thuốc lá, giảm muối, ăn thêm rau quả, vận động đều đặn và tránh sử dụng rượu bia ở mức có hại.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_CDC_0",
+    "source_id": "HEART_CDC",
+    "category": "overview",
+    "section": "Overview",
+    "title": "Bệnh tim là gì?",
+    "content": "Bệnh tim là tên chung cho nhiều bệnh lý. Bệnh động mạch vành ảnh hưởng tới lượng máu đến tim.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_CDC_1",
+    "source_id": "HEART_CDC",
+    "category": "risk_factors",
+    "section": "Risk factors",
+    "title": "Tiểu đường và nguy cơ bệnh tim",
+    "content": "Tăng huyết áp, cholesterol máu cao và hút thuốc là những yếu tố nguy cơ chính của bệnh tim. Người mắc tiểu đường cũng có nguy cơ cao hơn.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_NHLBI_0",
+    "source_id": "HEART_NHLBI",
+    "category": "tests_diagnosis",
+    "section": "Stress tests",
+    "title": "Điện tâm đồ ECG và nghiệm pháp gắng sức",
+    "content": "Điện tâm đồ (ECG) ghi hoạt động điện của tim. Trong nghiệm pháp gắng sức, nhân viên y tế có thể theo dõi điện tim khi người được khám đi bộ trên máy hoặc đạp xe để đánh giá tình trạng cấp máu cho cơ tim.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_NHLBI_1",
+    "source_id": "HEART_NHLBI",
+    "category": "tests_diagnosis",
+    "section": "Screening",
+    "title": "Xét nghiệm và huyết áp",
+    "content": "Khi đánh giá bệnh mạch vành, nhân viên y tế có thể đo huyết áp và xét nghiệm máu để kiểm tra cholesterol, triglyceride hoặc tiểu đường.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_NHS_0",
+    "source_id": "HEART_NHS",
+    "category": "symptoms",
+    "section": "Symptoms of a heart attack",
+    "title": "Triệu chứng nhồi máu cơ tim",
+    "content": "Đau ngực kiểu bóp nghẹt hoặc đè nặng, đau lan ra tay, cổ hoặc hàm và khó thở có thể xuất hiện khi nhồi máu cơ tim. Nếu đang có dấu hiệu nghi ngờ, gọi cấp cứu địa phương ngay, không tự lái xe.",
+    "disease": "heart",
+    "content_type": "summary"
+  },
+  {
+    "id": "HEART_DATA_0",
+    "source_id": "HEART_DATA",
+    "category": "dataset",
+    "section": "Attribute Information",
+    "title": "heart.csv và nhãn HeartDisease",
+    "content": "heart.csv có 918 bản ghi, 11 biến đầu vào và nhãn HeartDisease (508 dòng lớp 1, 410 dòng lớp 0). Điểm lớp 1 phản ánh phân loại trong dữ liệu, không phải dự báo biến cố tim trong tương lai.",
+    "disease": "heart",
+    "content_type": "dataset_profile"
+  },
+  {
+    "id": "HEART_DATA_1",
+    "source_id": "HEART_DATA",
+    "category": "dataset",
+    "section": "Attribute Information",
+    "title": "FastingBS và đường huyết lúc đói",
+    "content": "Trong heart.csv, FastingBS bằng 1 khi đường huyết lúc đói trên 120 mg/dL, bằng 0 trong các trường hợp còn lại. Đây là quy ước mã hóa dữ liệu, không phải ngưỡng chẩn đoán.",
+    "disease": "heart",
+    "content_type": "dataset_profile"
+  },
+  {
+    "id": "HEART_DATA_2",
+    "source_id": "HEART_DATA",
+    "category": "dataset",
+    "section": "Attribute Information",
+    "title": "Oldpeak, ST_Slope, MaxHR, RestingECG và ExerciseAngina",
+    "content": "Oldpeak mã hóa độ chênh xuống của ST. ST_Slope mô tả hướng dốc ST khi gắng sức đỉnh. MaxHR là nhịp tim tối đa đạt được. RestingECG là kết quả điện tâm đồ lúc nghỉ, ExerciseAngina ghi nhận đau thắt ngực khi gắng sức. Đọc từ hồ sơ xét nghiệm, không tự suy đoán.",
+    "disease": "heart",
+    "content_type": "dataset_profile"
+  }
+]

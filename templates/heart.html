@@ -1,0 +1,64 @@
+{% macro field(key, label, choices=None) %}
+<label>{{ label }}
+  {% if choices %}
+  <select name="{{ key }}" required>
+    <option value="">Chọn</option>
+    {% for code,text in choices %}<option value="{{ code }}">{{ text }}</option>{% endfor %}
+  </select>
+  {% else %}
+  {% set low, high = bounds[key] %}
+  <input name="{{ key }}" type="number" min="{{ low }}" max="{{ high }}"
+         step="{{ 'any' if key=='Oldpeak' else '1' }}" placeholder="{{ low }} – {{ high }}" required>
+  {% endif %}
+  <span class="field-error" id="error-{{ key }}"></span>
+</label>
+{% endmacro %}
+<section id="heart-prediction" hidden>
+  <div class="intro">
+    <small>HeartDisease · Thực hành phân loại</small>
+    <h1>Dự đoán bệnh tim</h1>
+    <p>Nhập 11 chỉ số theo hồ sơ có sẵn. Khoảng nhập dựa trên bộ dữ liệu, không phải ngưỡng sức khỏe bình thường.</p>
+  </div>
+  <div class="layout">
+    <div class="screening-panel">
+      <form id="heart-form" autocomplete="off">
+        <h2>Thông tin cá nhân</h2>
+        <div class="screening-grid">
+          {{ field('Age','Tuổi (năm)') }}
+          {{ field('Sex','Giới tính theo dữ liệu',[('M','Nam'),('F','Nữ')]) }}
+        </div>
+        <fieldset>
+          <legend>Triệu chứng và chỉ số lúc nghỉ</legend>
+          <div class="screening-grid">
+            {{ field('ChestPainType','Phân loại đau ngực',[('TA','Đau thắt ngực điển hình'),('ATA','Đau thắt ngực không điển hình'),('NAP','Đau không do đau thắt ngực'),('ASY','Không triệu chứng')]) }}
+            {{ field('RestingBP','Huyết áp lúc nghỉ (mmHg)') }}
+            {{ field('Cholesterol','Cholesterol (giá trị trong CSV)') }}
+            {{ field('FastingBS','Đường huyết lúc đói (mg/dL)',[('0','Từ 120 trở xuống'),('1','Trên 120')]) }}
+            {{ field('RestingECG','Điện tâm đồ lúc nghỉ (ECG)',[('Normal','Bình thường'),('ST','Bất thường ST–T'),('LVH','Khả năng phì đại thất trái')]) }}
+          </div>
+          <p class="privacy-note">Đơn vị cholesterol trên trang dữ liệu chưa rõ. Chỉ dùng giá trị từ heart.csv, không tự quy đổi từ phiếu xét nghiệm.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Nghiệm pháp gắng sức</legend>
+          <div class="screening-grid">
+            {{ field('MaxHR','Nhịp tim tối đa (lần/phút)') }}
+            {{ field('ExerciseAngina','Đau thắt ngực khi gắng sức',[('Y','Có'),('N','Không')]) }}
+            {{ field('Oldpeak','Độ chênh xuống ST (Oldpeak)') }}
+            {{ field('ST_Slope','Độ dốc ST ở đỉnh gắng sức',[('Up','Dốc lên'),('Flat','Ngang'),('Down','Dốc xuống')]) }}
+          </div>
+        </fieldset>
+        <p>Không tự suy đoán kết quả ECG hoặc gắng sức. Nếu thiếu chỉ số, hãy dừng nhập.</p>
+        <button type="submit">Chạy dự đoán</button>
+        <button type="reset" class="secondary">Nhập lại</button>
+      </form>
+      <div id="heart-result" class="screening-result" role="status" tabindex="-1" hidden></div>
+    </div>
+    <div class="guide">
+      <h2>Giới hạn sử dụng</h2>
+      <p>Đây là công cụ học tập. Điểm mô hình không dùng để chẩn đoán hay dự báo nhồi máu cơ tim.</p>
+      <p>Nếu đang đau ngực kiểu bóp nghẹt hoặc khó thở nghiêm trọng, gọi cấp cứu địa phương ngay. Đừng chờ kết quả.</p>
+      <a href="https://www.nhs.uk/conditions/heart-attack/" target="_blank" rel="noopener">Dấu hiệu cấp cứu · NHS ↗</a>
+      <p><a href="/api/dataset/heart" target="_blank" rel="noopener">Thông tin bộ dữ liệu ↗</a></p>
+    </div>
+  </div>
+</section>

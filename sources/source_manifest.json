@@ -1,0 +1,152 @@
+[
+  {
+    "id": "WHO_DIABETES",
+    "organization": "World Health Organization (WHO)",
+    "title": "Diabetes",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "accessed_at": "2026-11-26",
+    "status": "verified",
+    "topics": [
+      "overview",
+      "types",
+      "symptoms",
+      "complications",
+      "prevention"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_SYMPTOMS",
+    "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "title": "Symptoms & Causes of Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes.",
+    "accessed_at": "2026-11-26",
+    "status": "verified",
+    "topics": [
+      "symptoms",
+      "causes",
+      "risk factors",
+      "types"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "NIDDK_TESTS",
+    "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "title": "Diabetes Tests & Diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis?dkrd=www2.niddk.nih.gov",
+    "accessed_at": "2026-11-26",
+    "status": "verified",
+    "topics": [
+      "tests",
+      "diagnosis",
+      "screening"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "CDC_RISK",
+    "organization": "Centers for Disease Control and Prevention (CDC)",
+    "title": "Diabetes Risk Factors",
+    "url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+    "accessed_at": "2026-11-26",
+    "status": "verified",
+    "topics": [
+      "risk factors",
+      "prevention",
+      "types"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "NHS_DIABETES",
+    "organization": "National Health Service (NHS)",
+    "title": "Diabetes",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "accessed_at": "2026-11-26",
+    "status": "verified",
+    "topics": [
+      "overview",
+      "types",
+      "symptoms",
+      "treatment",
+      "complications"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "DIABETES_PRACTICE_DATASET",
+    "organization": "Dataset cục bộ (diabetes_practice.csv)",
+    "title": "Bộ dữ liệu thực hành tiểu đường",
+    "url": "/api/dataset",
+    "accessed_at": "2026-11-27",
+    "status": "local_dataset",
+    "topics": [
+      "dataset",
+      "risk_factors",
+      "tests_diagnosis"
+    ],
+    "disease": "diabetes"
+  },
+  {
+    "id": "HEART_WHO",
+    "organization": "WHO",
+    "title": "Bệnh tim mạch và phòng ngừa",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+    "disease": "heart",
+    "accessed_at": "2026-12-24",
+    "status": "reviewed",
+    "topics": [
+      "prevention"
+    ]
+  },
+  {
+    "id": "HEART_CDC",
+    "organization": "CDC",
+    "title": "Tổng quan bệnh tim",
+    "url": "https://www.cdc.gov/heart-disease/about/index.html",
+    "disease": "heart",
+    "accessed_at": "2026-12-24",
+    "status": "reviewed",
+    "topics": [
+      "overview",
+      "risk_factors"
+    ]
+  },
+  {
+    "id": "HEART_NHLBI",
+    "organization": "NHLBI · NIH",
+    "title": "Đánh giá bệnh mạch vành",
+    "url": "https://www.nhlbi.nih.gov/health/coronary-heart-disease/diagnosis",
+    "disease": "heart",
+    "accessed_at": "2026-12-24",
+    "status": "reviewed",
+    "topics": [
+      "tests_diagnosis"
+    ]
+  },
+  {
+    "id": "HEART_NHS",
+    "organization": "NHS",
+    "title": "Nhồi máu cơ tim và dấu hiệu cấp cứu",
+    "url": "https://www.nhs.uk/conditions/heart-attack/",
+    "disease": "heart",
+    "accessed_at": "2026-12-24",
+    "status": "reviewed",
+    "topics": [
+      "symptoms"
+    ]
+  },
+  {
+    "id": "HEART_DATA",
+    "organization": "Dataset cục bộ · heart.csv",
+    "title": "Dữ liệu thực hành phân loại bệnh tim",
+    "url": "/api/dataset/heart",
+    "disease": "heart",
+    "accessed_at": "2026-12-24",
+    "status": "local_dataset",
+    "topics": [
+      "dataset"
+    ]
+  }
+]

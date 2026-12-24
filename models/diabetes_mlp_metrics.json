@@ -1,0 +1,7 @@
+{
+  "holdout_rows": 154,
+  "accuracy": 0.714,
+  "balanced_accuracy": 0.674,
+  "roc_auc": 0.773,
+  "note": "Một lần chia train/test nội bộ; không phải xác nhận lâm sàng hay đánh giá trên người Việt Nam."
+}

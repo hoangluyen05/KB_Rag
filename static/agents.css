@@ -1,0 +1,2 @@
+.graph-section{background:#fff}.agent-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}.agent-card{padding:16px;background:#f5f7f2;border:1px solid #dfe7df;border-radius:5px}.agent-card small{display:block;color:#146b59;font-size:9px;letter-spacing:.1em;margin-bottom:10px}.agent-card b{font:600 12px Manrope}.message a{color:#146b59}@media(max-width:750px){.agent-list{grid-template-columns:repeat(2,1fr)}}
+#chat.section{padding-left:4vw;padding-right:4vw}#chat .chatbox{width:100%;max-width:1440px}#chat #messages{min-height:150px;max-height:55vh}
