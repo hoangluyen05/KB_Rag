@@ -1,0 +1,125 @@
+<template id="winter-sleigh">
+  <svg class="winter-team" viewBox="0 0 480 180" aria-hidden="true" focusable="false"
+       xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="ws-red" x2=".25" y2="1">
+        <stop stop-color="#ff5845"/><stop offset=".52" stop-color="#dc1636"/><stop offset="1" stop-color="#961335"/>
+      </linearGradient>
+      <linearGradient id="ws-gold" x2=".25" y2="1">
+        <stop stop-color="#fff09a"/><stop offset=".5" stop-color="#ffbd30"/><stop offset="1" stop-color="#dc7318"/>
+      </linearGradient>
+      <linearGradient id="ws-fur" x2=".25" y2="1">
+        <stop stop-color="#edaa5f"/><stop offset=".55" stop-color="#c86c35"/><stop offset="1" stop-color="#9b4328"/>
+      </linearGradient>
+      <radialGradient id="ws-glow">
+        <stop stop-color="#ff4734" stop-opacity=".8"/><stop offset="1" stop-color="#ff3724" stop-opacity="0"/>
+      </radialGradient>
+      <path id="ws-star" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#ffbf29"/>
+      <g id="ws-flake" stroke="#ffefaf" stroke-width="2.6">
+        <path id="ws-arm" d="M0-14V14M-4-10L0-6L4-10M-4 10L0 6L4 10"/>
+        <use href="#ws-arm" transform="rotate(60)"/><use href="#ws-arm" transform="rotate(-60)"/>
+      </g>
+    </defs>
+    <g class="trail">
+      <use href="#ws-star" x="20" y="121"/><use href="#ws-star" x="56" y="80"/>
+      <use href="#ws-star" x="42" y="148"/><use href="#ws-star" x="264" y="78"/>
+      <circle cx="37" cy="99" r="3" fill="#66bdac"/><circle cx="60" cy="130" r="3" fill="#ffa833"/>
+      <circle cx="10" cy="143" r="2" fill="#ffca43"/>
+    </g>
+
+    <!-- Each leg pivots at the shoulder/hip and bends again at the knee. -->
+    <g class="buck">
+      {% macro leg(x, y, front, far) %}
+      <g transform="translate({{ x }} {{ y }})" color="{{ '#834128' if far else '#c56b35' }}">
+        <g class="leg" data-front="{{ front }}" data-far="{{ far }}">
+          <path d="M-10 0Q-11 13-5 27Q0 32 5 27L9 0Z" fill="currentColor"/>
+          <g class="shin">
+            <path d="M0 26V47" stroke="currentColor" stroke-width="9"/>
+            <path d="M0 44V49" stroke="#ffe0ac" stroke-width="9"/>
+            <path d="M-5 49H5Q14 54 10 58H-6Z" fill="#462334"/>
+          </g>
+        </g>
+      </g>
+      {% endmacro %}
+      {{ leg(328,102,0,1) }}{{ leg(378,101,1,1) }}
+      <g class="tail">
+        <path d="M315 99Q290 103 288 75Q310 76 319 94" fill="#a04d29"/>
+        <path d="M310 96Q294 95 288 75Q293 85 305 86" fill="#ffebc2"/>
+      </g>
+      <path d="M306 106Q303 76 336 79C374 83 378 82 393 55L418 68Q403 85 395 104Q386 132 350 124Q305 128 306 106"
+            fill="url(#ws-fur)" stroke="#924624" stroke-width="2"/>
+      <path d="M334 116Q378 127 383 91L401 69L418 68Q404 86 395 107Q383 133 334 122" fill="#ffe3ae"/>
+      <g fill="#ffce8b">
+        <circle cx="321" cy="91" r="3"/><circle cx="332" cy="87" r="2.6"/><circle cx="335" cy="96" r="3"/>
+      </g>
+      {{ leg(317,103,0,0) }}{{ leg(368,104,1,0) }}
+      <g class="head">
+        <path d="M400 46Q374 35 378 10M381 27L366 20M392 41L394 19M419 47Q442 33 436 9M436 26L450 16M427 39L422 17"
+              stroke="#693521" stroke-width="7"/>
+        <path d="M397 56Q365 58 367 37Q388 35 397 56M424 52Q430 35 449 39Q444 55 424 52" fill="#ab512f"/>
+        <path d="M391 53L374 43Q377 53 391 53" fill="#ffb18a"/>
+        <path d="M390 60Q395 31 420 40Q435 43 436 55L452 58Q459 83 429 85Q389 88 390 60"
+              fill="url(#ws-fur)" stroke="#934024" stroke-width="2.5"/>
+        <path d="M423 60Q435 56 452 58Q462 80 434 84Q414 84 416 72Z" fill="#ffe6bf"/>
+        <ellipse cx="412" cy="57" rx="5.5" ry="7" fill="#351b28"/>
+        <circle cx="414" cy="54" r="2.2" fill="white"/>
+        <ellipse cx="405" cy="68" rx="7" ry="4" fill="#f48c65"/>
+        <path d="M428 71Q434 78 442 71" stroke="#592736" stroke-width="3"/>
+        <circle class="nose-glow" cx="450" cy="58" r="26" fill="url(#ws-glow)"/>
+        <ellipse cx="450" cy="58" rx="11" ry="9" fill="#f32938" stroke="#b60a27" stroke-width="2"/>
+        <ellipse cx="447" cy="55" rx="4" ry="2.6" fill="#ffebd9"/>
+      </g>
+      <path d="M381 73Q390 88 403 88M360 81L374 115" stroke="#ac1a32" stroke-width="10"/>
+      <path d="M382 72Q391 85 403 86M359 82L372 113" stroke="#f6423d" stroke-width="5"/>
+      <circle cx="368" cy="104" r="6" stroke="#ffdb60" stroke-width="4" fill="#81283c"/>
+      <circle cx="398" cy="97" r="8" fill="url(#ws-gold)" stroke="#c3751f" stroke-width="2"/>
+      <path d="M395 99L399 102" stroke="#844126" stroke-width="2.5"/>
+    </g>
+    <!-- The reins are drawn between the moving mitten and harness. -->
+    <path class="reins" stroke="#80402d" stroke-width="3.4" fill="none"/>
+    <g class="sled">
+      <g stroke="#ad5620" stroke-width="9" fill="none">
+        <path id="ws-runner" d="M110 134L97 158M187 134L200 158M62 153Q66 159 83 159H213C265 159 259 122 239 131Q232 136 240 141"/>
+        <use href="#ws-runner" stroke="url(#ws-gold)" stroke-width="5"/>
+      </g>
+      <!-- Wrapped parcels and a velvet sack -->
+      <path fill="#126459" d="M80 118Q58 89 99 73L89 60Q99 53 106 64Q125 48 126 59L116 75Q153 88 138 123Z"/>
+      <path d="M99 73L117 76" stroke="#ffc642" stroke-width="6"/>
+      <g transform="translate(73 69) rotate(-14)">
+        <rect width="40" height="38" rx="4" fill="#169a83"/>
+        <rect x="-2" width="44" height="10" rx="2" fill="#3ec6a1"/>
+        <path d="M20 36V0C19-20 0-10 20 0C40-13 22-18 20 0" stroke="#ffdb5d" stroke-width="5"/>
+      </g>
+      <path d="M122 118Q117 72 151 72Q182 65 196 118Z" fill="url(#ws-red)" stroke="#991836" stroke-width="3"/>
+      <path d="M163 85Q183 111 205 90" fill="none" stroke="#a61834" stroke-width="21"/>
+      <path d="M194 87L200 99" stroke="#fff9ed" stroke-width="10"/>
+      <path d="M200 87Q201 76 207 84Q220 79 218 91Q215 99 202 96Z" fill="#08675e" stroke="#064b47" stroke-width="2"/>
+      <!-- Beard, face, hat and waving arm -->
+      <path d="M136 56Q115 81 145 89Q154 111 177 103Q204 99 187 64L168 48Z" fill="#fff" stroke="#a3c9cd" stroke-width="3"/>
+      <ellipse cx="161" cy="61" rx="25" ry="21" fill="#ffbc86"/>
+      <circle cx="148" cy="67" r="6" fill="#ff8770"/>
+      <path d="M152 61q3-6 7 0M171 59q3-6 6 0" stroke="#432335" stroke-width="3.5"/>
+      <path d="M157 77Q166 95 177 75" fill="#922340"/>
+      <path d="M166 68Q151 63 144 75Q155 83 167 75Q182 82 190 73Q183 63 166 68" fill="white"/>
+      <ellipse cx="168" cy="68" rx="8" ry="6" fill="#fa7861"/>
+      <path d="M132 48Q146 27 117 37Q148-9 183 41Z" fill="url(#ws-red)" stroke="#b41b34" stroke-width="3"/>
+      <path d="M136 49Q155 41 181 44" stroke="#9abdc6" stroke-width="18"/>
+      <path d="M136 48Q155 40 181 43" stroke="#fff" stroke-width="15"/>
+      <circle cx="116" cy="37" r="10" fill="white" stroke="#a9d3d5" stroke-width="2"/>
+      <g class="wave">
+        <path d="M140 88Q122 85 116 65" stroke="#ac1834" stroke-width="21"/>
+        <path d="M140 86Q122 82 116 64" stroke="#ee3441" stroke-width="16"/>
+        <path d="M108 64Q91 48 105 43Q113 41 116 52Q126 44 121 60Z" fill="#087765" stroke="#074f46" stroke-width="2"/>
+        <path d="M108 66L122 60" stroke="#fff" stroke-width="10"/>
+      </g>
+      <path d="M65 90Q101 94 125 108Q162 122 211 107Q230 102 227 122Q220 143 189 145H116Q84 145 78 109Z"
+            fill="url(#ws-red)" stroke="#8c1730" stroke-width="3"/>
+      <path d="M84 111Q96 135 120 136H192Q205 136 215 128" stroke="#ff7951" stroke-width="3"/>
+      <path d="M71 102C49 88 68 79 85 90Q143 125 212 105Q238 98 225 119"
+            stroke="url(#ws-gold)" stroke-width="8"/>
+      <use href="#ws-flake" transform="translate(150 128) scale(.85)"/>
+      <path d="M105 118Q114 127 130 127M170 128Q192 129 201 120" stroke="#ffdc74" stroke-width="3"/>
+    </g>
+
+  </svg>
+</template>

@@ -63,71 +63,107 @@
     decorate(grove, "twinkle");
   }
 
-  // Measure the moving saddle so each parcel starts at the reindeer's back.
   const parade = decorate(document.body, "parade");
-  const deer = decorate(parade, "deer");
+  const team = document.querySelector("#winter-sleigh").content.firstElementChild;
+  parade.append(team);
+  const part = name => team.querySelector("." + name);
+  const sled = part("sled"), buck = part("buck"), head = part("head");
+  const reins = part("reins"), wave = part("wave"), tail = part("tail");
+  const legs = Array.from(team.querySelectorAll(".leg"), leg => ({
+    leg, shin: leg.querySelector(".shin"),
+    front: Number(leg.dataset.front), far: Number(leg.dataset.far)
+  }));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let nextRun, drops;
+  const turn = 2 * Math.PI;
+  let nextRun, frame;
+
+  // All rotations share a time base, independent of the display refresh rate.
+  function pose(seconds) {
+    const beat = seconds * turn / .68;
+    const rise = -5 * Math.sin(beat);
+    const bounce = 3 * Math.sin(beat - .8);
+    const angle = 2.6 * Math.cos(beat);
+    buck.setAttribute("transform", `translate(0 ${rise}) rotate(${angle} 368 104)`);
+    sled.setAttribute("transform", `translate(0 ${bounce}) rotate(${-angle * .6} 208 90)`);
+    head.setAttribute("transform", `rotate(${4 * Math.sin(beat - .9)} 403 72)`);
+    tail.setAttribute("transform", `rotate(${13 * Math.cos(beat)} 314 94)`);
+    wave.setAttribute("transform", `rotate(${18 * Math.sin(seconds * 7)} 140 88)`);
+    for (const {leg, shin, front, far} of legs) {
+      const phase = beat + far * 1.35 + front * Math.PI;
+      const swing = (front ? -28 : 26) + 41 * Math.cos(phase);
+      const bend = (front ? 1 : -1) * (8 + 54 * (.5 + .5 * Math.sin(phase)));
+      leg.setAttribute("transform", `rotate(${swing})`);
+      shin.setAttribute("transform", `rotate(${bend} 0 26)`);
+    }
+    // The pivots above are the two anchor points, even when the team pitches.
+    const slack = 6 * Math.cos(beat - .5);
+    reins.setAttribute("d", `M208 ${90 + bounce} Q279 ${130 + slack} 368 ${104 + rise}
+      M208 ${90 + bounce} Q282 ${111 + slack} 368 ${104 + rise}`);
+    return bounce;
+  }
+
+  function dropGift(x, y, count) {
+    const gift = decorate(parade, "parcel");
+    gift.style.left = x + "px";
+    gift.style.top = y + "px";
+    gift.style.setProperty("--hue", [0, 158, 32, 203][count % 4] + "deg");
+    gift.style.setProperty("--drift", (Math.random() - .5) * 70 + "px");
+    gift.style.setProperty("--fall", 32 + Math.random() * 46 + "vh");
+    gift.onanimationend = () => gift.remove();
+  }
+
   function stopRun() {
+    cancelAnimationFrame(frame);
     clearTimeout(nextRun);
-    clearInterval(drops);
-    deer.getAnimations().forEach(animation => animation.cancel());
+    team.style.transform = "";
     parade.querySelectorAll(".winter-parcel").forEach(el => el.remove());
   }
   function run() {
     stopRun();
     if (document.hidden || reduced.matches || !parade.offsetWidth) return;
-    const mobile = innerWidth <= 740;
-    const duration = mobile ? 6800 : 10500;
-    const crossing = deer.animate([
-      { transform: "translateX(-110%)" },
-      { transform: "translateX(105vw)" }
-    ], { duration });
-    let count = 0;
-    drops = setInterval(() => {
-      const box = deer.getBoundingClientRect();
-      const x = box.left + box.width * .28;
-      if (x < 22 || x > innerWidth - 22) return;
-      const gift = decorate(parade, "parcel");
-      gift.style.left = x + "px";
-      gift.style.top = box.top + box.height * .36 + "px";
-      gift.style.setProperty("--hue", [0, 158, 32, 203][count++ % 4] + "deg");
-      gift.style.setProperty("--drift", (Math.random() - .5) * 70 + "px");
-      gift.style.setProperty("--fall", 32 + Math.random() * 46 + "vh");
-      gift.onanimationend = () => gift.remove();
-    }, mobile ? 1020 : 840);
-    crossing.onfinish = () => {
-      clearInterval(drops);
-      nextRun = setTimeout(run, 24000);
-    };
+    const width = parade.clientWidth, size = team.clientWidth;
+    const top = team.getBoundingClientRect().top - parade.getBoundingClientRect().top;
+    const scale = size / 480;
+    const duration = width <= 740 ? 6800 : 10500;
+    let start, nextDrop = 0, count = 0;
+
+    function tick(now) {
+      start ??= now;
+      const elapsed = now - start;
+      const progress = elapsed / duration;
+      if (progress >= 1) {
+        team.style.transform = "";
+        nextRun = setTimeout(run, 12000);
+        return;
+      }
+      const x = (width + size) * progress - size;
+      const y = scale * 9 * Math.sin(progress * turn * 2);
+      const bounce = pose(elapsed / 1000);
+      team.style.transform = `translate3d(${x}px,${y}px,0)`;
+      const giftX = x + 92 * scale;
+      if (elapsed >= nextDrop && giftX > 24 && giftX < width - 24) {
+        dropGift(giftX, top + y + (130 + bounce) * scale, count++);
+        nextDrop = elapsed + (width <= 740 ? 1250 : 1080);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
   }
-  const results = new MutationObserver(run);
-  document.querySelectorAll(".screening-result").forEach(el =>
-    results.observe(el, {attributes:true, attributeFilter:["hidden"]}));
+
+  new ResizeObserver(run).observe(parade);
   reduced.addEventListener("change", run);
   document.addEventListener("visibilitychange", run);
-  window.addEventListener("hashchange", run);
-  const flight = decorate(hero, "flight");
-  function fly() {
-    if (!root.classList.contains("winter") || !hero.offsetWidth ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        read("sessionStorage", key + ".flight")) return;
-    save("sessionStorage", key + ".flight", "1");
-    decorate(flight, "sleigh").onanimationend = e => e.target.remove();
-  }
+  window.addEventListener("hashchange", () => requestAnimationFrame(run));
   function apply(enabled) {
     root.classList.toggle("winter", enabled);
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(enabled));
       button.title = (enabled ? "Tắt" : "Bật") + " giao diện Giáng sinh";
     }
-    if (!enabled) flight.replaceChildren();
-    fly();
     run();
   }
   const saved = read("localStorage", key);
   apply(saved === null ? seasonal : saved === "true");
-  window.addEventListener("hashchange", () => requestAnimationFrame(fly));
   window.addEventListener("storage", e => {
     if (e.key === key) apply(e.newValue === null ? seasonal : e.newValue === "true");
   });

@@ -28,12 +28,12 @@ aside > button.winter-toggle { display: none }
   #home button.winter-toggle { margin-left:auto }
   #home .home-logo { font-size:18px }
 }
-:is(.winter-lights,.winter-snow,.winter-pine,.winter-stars,.winter-flight) {
+:is(.winter-lights,.winter-snow,.winter-pine,.winter-stars) {
   display:none;
   pointer-events:none;
   user-select:none;
 }
-.winter :is(.winter-lights,.winter-snow,.winter-pine,.winter-stars,.winter-flight) { display:block }
+.winter :is(.winter-lights,.winter-snow,.winter-pine,.winter-stars) { display:block }
 .winter #home {
   --link:#0f766e;
   --wash:#eef9f8;
@@ -146,14 +146,6 @@ aside > button.winter-toggle { display: none }
   animation:winter-fall linear infinite;
 }
 .winter-flake:nth-child(odd) { background:white; border-radius:50%; scale:.55; box-shadow:0 0 4px #77bdd6 }
-.winter-flight { position:absolute; inset:0 0 auto; height:46px; overflow:hidden }
-.winter-sleigh {
-  display:block;
-  width:110px;
-  height:44px;
-  background:url(images/christmas/santa-sleigh.svg) center/contain no-repeat;
-  animation:winter-fly 9s linear forwards;
-}
 .winter body:has(#overview:not([hidden])) .winter-snow {
   mask-image:linear-gradient(to right,black,transparent 4% 96%,black);
 }
@@ -181,20 +173,17 @@ aside > button.winter-toggle { display: none }
 @keyframes winter-glow { from {opacity:.38} to {opacity:1} }
 @keyframes winter-sway { from {transform:rotate(-7deg)} to {transform:rotate(7deg)} }
 @keyframes winter-fall { to {transform:translate(24px,calc(100vh + 40px)) rotate(180deg)} }
-@keyframes winter-fly { from {margin-left:-112px} to {margin-left:100%} }
 @media (max-width:740px) {
   .winter-flake:nth-child(n+24),.winter-bulb:nth-child(n+15) { display:none }
   .winter .home-hero::before,.winter .home-hero::after { display:none }
   .winter .winter-pine { display:none }
   .winter-pine::after { display:none }
   .winter-stars { bottom:25%; right:6% }
-  .winter-flight { height:26px }
-  .winter-sleigh { height:28px }
 }
 .winter body:has(section:not([hidden]) .screening-result:not([hidden])) :is(.winter-snow,.winter-lights),
 .winter body:has(section:not([hidden]) .screening-result:not([hidden])) #heart-prediction h1::after { display:none }
 @media (prefers-reduced-motion:reduce), print {
-  .winter .winter-snow,.winter .winter-flight { display:none }
+  .winter .winter-snow { display:none }
   .winter :is(.winter-bulb,.winter-stars),
   .winter .winter-pine::after,.winter #heart-prediction h1::after,.winter .home-cards a::after { animation:none }
 }
@@ -347,30 +336,38 @@ aside > button.winter-toggle { display: none }
     z-index:4;
     overflow:hidden;
   }
-  .winter-deer {
+  .winter-parade {
+    --team-width:clamp(208px,25vw,328px);
+  }
+  .winter-team {
+    display:block;
     position:absolute;
-    top:clamp(72px,12vh,124px);
+    top:clamp(72px,11vh,112px);
     left:0;
-    width:clamp(78px,9vw,138px);
-    aspect-ratio:160/116;
+    width:var(--team-width);
+    height:auto;
+    fill:none;
+    stroke:none;
+    overflow:visible;
     transform:translateX(-110%);
+    will-change:transform;
   }
-  .winter-deer::before {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:url(images/christmas/reindeer.svg) center / contain no-repeat;
-    animation:winter-gallop .52s ease-in-out infinite alternate;
+  .winter-team .trail > *, .winter-team .nose-glow {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:winter-spark .78s ease-in-out infinite alternate;
   }
-  .winter-deer::after {
-    content:"✦  ·  ✧";
+  .winter-team .trail > :nth-child(even) { animation-delay:-.52s }
+  .winter-team .trail > :nth-child(3n) { animation-delay:-.94s }
+  /* Reserve a clear flight path above the title on smaller screens. */
+  .winter body:has(#home:not([hidden])) .winter-parade {
     position:absolute;
-    right:95%;
-    top:42%;
-    white-space:pre;
-    color:#eeb02b;
-    text-shadow:0 0 5px white;
-    animation:winter-glow .6s infinite alternate;
+    height:100vh;
+  }
+  .winter body:has(#home:not([hidden])) .winter-team { top:75px }
+  .winter #home .home-hero { padding-top:clamp(84px,9.5vw,126px) }
+  @media (max-width:740px) {
+    .winter body:has(#home:not([hidden])) .winter-team { top:65px }
   }
   .winter-parcel {
     position:absolute;
@@ -389,9 +386,9 @@ aside > button.winter-toggle { display: none }
     text-shadow:-32px -6px white, -18px -20px #ffce55;
   }
 }
-@keyframes winter-gallop {
-  from { transform:translateY(3%) rotate(3deg) }
-  to { transform:translateY(-6%) rotate(-5deg) }
+@keyframes winter-spark {
+  from { opacity:.28; transform:scale(.52) }
+  to { opacity:1; transform:scale(1.12) }
 }
 @keyframes winter-deliver {
   0% { transform:scale(.55) rotate(-18deg); opacity:0 }
@@ -402,6 +399,6 @@ aside > button.winter-toggle { display: none }
 }
 .winter body:has(section:not([hidden]) .screening-result:not([hidden])) .winter-parade { display:none }
 .winter body:has(:is(input,select,textarea,[contenteditable]):focus) .winter-parade,
-.winter body:has(#home-nav.open) .winter-parade { visibility:hidden }
+.winter body:has(#home-nav.open, #tool-links:not([hidden])) .winter-parade { visibility:hidden }
 @media print { .winter .winter-grove { display:none } }
 
